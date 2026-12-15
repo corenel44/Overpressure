@@ -1,0 +1,48 @@
+Configs: {
+	OverpressureConfig: {
+		DisplayName: Overpressure Config
+
+		Tier: {
+			Label: "[i:DepthMeter] Tier"
+			Tooltip: ""
+		}
+	}
+
+	DifficultyTier: {
+		Tooltip: ""
+
+		Dose: {
+			Label: "[i:WhitePearl] [c/F0F4F8:Dose]"
+			Tooltip: ""
+		}
+
+		Spike: {
+			Label: "[i:3457] [c/A855F7:Spike]"
+			Tooltip: ""
+		}
+
+		Overdose: {
+			Label: "[i:TissueSample] [c/DC2626:Overdose]"
+			Tooltip: ""
+		}
+	}
+}
+
+UI: {
+	TierChanged: "[i:DepthMeter] Overpressure difficulty changed to: {0}"
+	ModeChanged: "[i:DepthMeter] World difficulty changed to: {0}"
+	ModPrefix: Overpressure:
+	WorldPrefix: Difficulty:
+	OpenHint: "[C/EDEDED:Open menu]"
+	CloseHint: "[C/EDEDED:Close menu]"
+	Classic: "[c/FFFFFF:Classic]"
+	Expert: "[c/FF9900:Expert]"
+	Master: "[c/FF3333:Master]"
+	Legendary: "[c/FF33CC:Legendary]"
+	Dose: "[i:WhitePearl] [c/F0F4F8:Dose]"
+	Spike: "[i:3457] [c/A855F7:Spike]"
+	Overdose: "[i:TissueSample] [c/DC2626:Overdose]"
+	OverdosePlus: "[i:TissueSample] [c/E11D48:Overdose+]"
+}
+
+Player.peredozmsg: "{0} died of potion overdose."

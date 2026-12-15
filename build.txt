@@ -1,0 +1,5 @@
+displayName = Overpressure
+author = corenel44
+version = 0.3
+homepage = https://github.com/corenel44/Overpressure
+buildIgnore = *.md, .git/*, .github/*, .gitignore, .gitattributes, LICENSE

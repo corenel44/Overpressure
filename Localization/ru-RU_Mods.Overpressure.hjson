@@ -1,0 +1,48 @@
+Configs: {
+	OverpressureConfig: {
+		DisplayName: Overpressure Config
+
+		Tier: {
+			Label: "[i:DepthMeter] Сложность"
+			Tooltip: ""
+		}
+	}
+
+	DifficultyTier: {
+		Tooltip: ""
+
+		Dose: {
+			Label: "[i:WhitePearl] [c/F0F4F8:Dose]"
+			Tooltip: ""
+		}
+
+		Spike: {
+			Label: "[i:3457] [c/A855F7:Spike]"
+			Tooltip: ""
+		}
+
+		Overdose: {
+			Label: "[i:TissueSample] [c/DC2626:Overdose]"
+			Tooltip: ""
+		}
+	}
+}
+
+UI: {
+	TierChanged: "[i:DepthMeter] Сложность Overpressure изменена на: {0}"
+	ModeChanged: "[i:DepthMeter] Сложность мира изменена на: {0}"
+	ModPrefix: Overpressure:
+	WorldPrefix: Сложность:
+	OpenHint: "[c/EGEGEG:Открыть выбор]"
+	CloseHint: "[c/EGEGEG:Закрыть выбор]"
+	Classic: "[c/FFFFFF:Классика]"
+	Expert: "[c/FF9900:Эксперт]"
+	Master: "[c/FF3333:Мастер]"
+	Legendary: "[c/FF33CC:Легендарный]"
+	Dose: "[i:WhitePearl] [c/F0F4F8:Dose]"
+	Spike: "[i:3457] [c/A855F7:Spike]"
+	Overdose: "[i:TissueSample] [c/DC2626:Overdose]"
+	OverdosePlus: "[i:TissueSample] [c/E11D48:Overdose+]"
+}
+
+Player.peredozmsg: "{0} умер от овердоза зелий."

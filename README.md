@@ -1,0 +1,40 @@
+English | [Русский](READMEru.md)
+
+<p align="center">
+  <img src="icon_round.png" alt="Overpressure" width="140" />
+</p>
+
+# Overpressure
+
+Hardcore difficulty mod for **Terraria** (**tModLoader**) built around escalating combat pressure instead of bloated item trees or visual clutter.
+
+> **Read the Wiki first:** [Overpressure Wiki](https://github.com/corenel44/Overpressure/wiki) — full mechanics breakdown, tier stats, and config options (EN / RU).
+
+## Difficulty Tiers
+
+Switch tiers directly from the inventory toggle UI:
+
+* **Dose** — baseline pressure bump over vanilla.
+* **Spike** — sharper scaling, faster enemies, and tighter boss fights.
+* **Overdose** — maximum punishment with enhanced enemy AI and harsher limits.
+
+## Core Mechanics
+
+* **Scaled boss HP & incoming damage** driven by the active tier and combat state (`IsBossAlive()`).
+* **Faster enemies & enhanced AI** — scaled movement speed on **Spike** and **Overdose**, plus extra combat impulses on **Overdose**.
+* **Potion overdose** — active buff limits that punish over-buffing.
+* **Boss fight restrictions** — the Nurse dies during active boss encounters, teleport/recall escapes are disabled, and respawn timers stretch to `60` seconds.
+* **Higher spawn rate & max spawns**, including during active boss fights.
+
+## Installation
+
+1. Download the `.tmod` file from [Releases](https://github.com/corenel44/Overpressure/releases).
+2. Place it in `Terraria\tModLoader\Mods` (by default: `C:\Users\<Username>\Documents\My Games\Terraria\tModLoader\Mods`).
+3. Enable **Overpressure** in **Manage Mods** and select your tier in the inventory.
+
+*Steam Workshop release coming later.*
+
+## Documentation & Issues
+
+* **Wiki (EN / RU):** [Overpressure Wiki](https://github.com/corenel44/Overpressure/wiki)
+* **Bug reports & balance feedback:** [Issues](https://github.com/corenel44/Overpressure/issues)

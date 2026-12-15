@@ -1,0 +1,7 @@
+[c/FF4D4D:Overpressure] is a hardcore mod that tightens the screws on boss fights and world exploration.
+
+Three difficulty tiers (shared across the server): Dose, Spike, and Overdose.
+• Increased incoming damage to the player
+• Reduced potion healing and extended Potion Sickness during boss fights
+• Teleportation items and the Nurse disabled in combat
+• Longer respawn timer, ramped-up enemy spawns with dashes, and buff stripping
