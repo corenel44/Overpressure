@@ -46,3 +46,10 @@ UI: {
 }
 
 Player.peredozmsg: "{0} died of potion overdose."
+
+Common: {
+	WikiUrl: https://github.com/corenel44/Overpressure/wiki
+	WikiReminderInfo: "[i:149] Please read the Wiki before playing so the mechanics don't catch you off guard."
+	WikiReminderLink: "[i:327] [wikiurl:{0}]"
+	WikiOpened: Opened link: {0}
+}
