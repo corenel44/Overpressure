@@ -22,12 +22,18 @@ namespace Overpressure.Comon
             public int GameMode;
             public bool IsOverdosePlus;
             public string TexturePath;
+            public string LocKey;
             public string DisplayName;
-            public string HexColor;
             public bool IsModTier;
         }
 
         public override void ClearWorld()
+        {
+            isMenuOpen = false;
+            menuAnimProgress = 0f;
+        }
+
+        public override void OnWorldUnload()
         {
             isMenuOpen = false;
             menuAnimProgress = 0f;
@@ -70,8 +76,8 @@ namespace Overpressure.Comon
                     Tier = DifficultyTier.None,
                     GameMode = GameModeID.Normal,
                     TexturePath = "Overpressure/Assets/Tier_Classic",
+                    LocKey = "Classic",
                     DisplayName = Loc("Classic"),
-                    HexColor = "FFFFFF",
                     IsModTier = false
                 },
                 new DifficultyOption
@@ -79,8 +85,8 @@ namespace Overpressure.Comon
                     Tier = DifficultyTier.None,
                     GameMode = GameModeID.Expert,
                     TexturePath = "Overpressure/Assets/Tier_Expert",
+                    LocKey = "Expert",
                     DisplayName = Loc("Expert"),
-                    HexColor = "FF9900",
                     IsModTier = false
                 },
                 new DifficultyOption
@@ -88,8 +94,8 @@ namespace Overpressure.Comon
                     Tier = DifficultyTier.None,
                     GameMode = GameModeID.Master,
                     TexturePath = "Overpressure/Assets/Tier_Master",
+                    LocKey = "Master",
                     DisplayName = Loc("Master"),
-                    HexColor = "FF3333",
                     IsModTier = false
                 }
             };
@@ -101,8 +107,8 @@ namespace Overpressure.Comon
                     Tier = DifficultyTier.None,
                     GameMode = GameModeID.Normal,
                     TexturePath = "Overpressure/Assets/Tier_Expert",
+                    LocKey = "Expert",
                     DisplayName = Loc("Expert"),
-                    HexColor = "FF9900",
                     IsModTier = false
                 };
                 vanillaOptions[2] = new DifficultyOption
@@ -110,8 +116,8 @@ namespace Overpressure.Comon
                     Tier = DifficultyTier.None,
                     GameMode = GameModeID.Expert,
                     TexturePath = "Overpressure/Assets/Tier_Master",
+                    LocKey = "Master",
                     DisplayName = Loc("Master"),
-                    HexColor = "FF3333",
                     IsModTier = false
                 };
                 vanillaOptions.Add(new DifficultyOption
@@ -119,8 +125,8 @@ namespace Overpressure.Comon
                     Tier = DifficultyTier.None,
                     GameMode = GameModeID.Master,
                     TexturePath = "Overpressure/Assets/Tier_Legendary",
+                    LocKey = "Legendary",
                     DisplayName = Loc("Legendary"),
-                    HexColor = "FF33CC",
                     IsModTier = false
                 });
             }
@@ -133,8 +139,8 @@ namespace Overpressure.Comon
                     GameMode = isLegendarySeed ? GameModeID.Expert : GameModeID.Master,
                     IsOverdosePlus = false,
                     TexturePath = "Overpressure/Assets/Tier_Dose",
+                    LocKey = "Dose",
                     DisplayName = Loc("Dose"),
-                    HexColor = "F0F4F8",
                     IsModTier = true
                 },
                 new DifficultyOption
@@ -143,8 +149,8 @@ namespace Overpressure.Comon
                     GameMode = isLegendarySeed ? GameModeID.Expert : GameModeID.Master,
                     IsOverdosePlus = false,
                     TexturePath = "Overpressure/Assets/Tier_Spike",
+                    LocKey = "Spike",
                     DisplayName = Loc("Spike"),
-                    HexColor = "A855F7",
                     IsModTier = true
                 },
                 new DifficultyOption
@@ -153,8 +159,8 @@ namespace Overpressure.Comon
                     GameMode = isLegendarySeed ? GameModeID.Expert : GameModeID.Master,
                     IsOverdosePlus = false,
                     TexturePath = "Overpressure/Assets/Tier_Overdose",
+                    LocKey = "Overdose",
                     DisplayName = Loc("Overdose"),
-                    HexColor = "DC2626",
                     IsModTier = true
                 }
             };
@@ -167,8 +173,8 @@ namespace Overpressure.Comon
                     GameMode = GameModeID.Master,
                     IsOverdosePlus = true,
                     TexturePath = "Overpressure/Assets/Tier_OverdosePlus",
+                    LocKey = "OverdosePlus",
                     DisplayName = Loc("OverdosePlus"),
-                    HexColor = "E11D48",
                     IsModTier = true
                 });
             }
@@ -257,7 +263,6 @@ namespace Overpressure.Comon
             int leftColX = mainHitbox.Center.X - iconSize - (gapX / 2);
             int rightColX = mainHitbox.Center.X + (gapX / 2);
 
-            // Стартовая точка тоже учитывает bobY, чтобы выход был идеально плавным
             Vector2 originCenter = mainDrawPos;
 
             for (int i = 0; i < options.Count; i++)
@@ -293,14 +298,18 @@ namespace Overpressure.Comon
                         OverpressureWorldSystem.IsOverdosePlus = opt.IsOverdosePlus;
                         Main.GameMode = opt.GameMode;
 
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.WorldData);
-
                         SoundEngine.PlaySound(SoundID.Item4);
 
-                        string key = opt.IsModTier ? "TierChanged" : "ModeChanged";
-                        string msg = Language.GetTextValue($"Mods.Overpressure.UI.{key}", opt.DisplayName);
-                        Main.NewText(msg, Color.White);
+                        if (Main.netMode == NetmodeID.SinglePlayer)
+                        {
+                            string key = opt.IsModTier ? "TierChanged" : "ModeChanged";
+                            string msg = Language.GetTextValue($"Mods.Overpressure.UI.{key}", opt.DisplayName);
+                            Main.NewText(msg, Color.White);
+                        }
+                        else if (Main.netMode == NetmodeID.MultiplayerClient)
+                        {
+                            Overpressure.SendDifficultyPacket(opt.Tier, opt.GameMode, opt.IsOverdosePlus, opt.LocKey);
+                        }
                     }
                 );
             }
@@ -323,7 +332,6 @@ namespace Overpressure.Comon
             float scale = targetSize / tex.Width;
             Vector2 origin = new Vector2(tex.Width / 2f, tex.Height / 2f);
 
-            // Конечная точка качается синхронно с главной кнопкой
             Vector2 targetCenterWithBob = new Vector2(targetHitbox.Center.X, targetHitbox.Center.Y + bobY);
             Vector2 drawPos = Vector2.Lerp(startCenter, targetCenterWithBob, animEase);
 

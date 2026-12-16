@@ -67,6 +67,13 @@ namespace Overpressure
             IsOverdosePlus = false;
         }
 
+        public override void OnWorldUnload()
+        {
+            CurrentTier = DifficultyTier.Dose;
+            SelectedGameMode = GameModeID.Master;
+            IsOverdosePlus = false;
+        }
+
         public override void SaveWorldData(TagCompound tag)
         {
             tag["OverpressureTier"] = (int)CurrentTier;
@@ -96,7 +103,7 @@ namespace Overpressure
             tag["OverpressurePlus"] = IsOverdosePlus;
         }
 
-        public override void PreUpdateWorld()
+        public static void ApplyTargetGameMode()
         {
             if (!IsLegendarySeed)
                 IsOverdosePlus = false;
@@ -105,19 +112,14 @@ namespace Overpressure
 
             if (CurrentTier == DifficultyTier.None)
             {
-                // Выбрана ванильная сложность (Классика / Эксперт / Мастер / Легендарный)
                 targetGameMode = SelectedGameMode;
             }
             else if (IsLegendarySeed)
             {
-                // На легендарном сиде:
-                // Обычные Dose/Spike/Overdose ставят Expert (что в гфб/фтв соответствует Мастеру)
-                // Только Overdose+ ставит Master (что в гфб/фтв включает Легендарную сложность)
                 targetGameMode = IsOverdosePlus ? GameModeID.Master : GameModeID.Expert;
             }
             else
             {
-                // На обычном сиде все модовые сложности ставят мир в Master
                 targetGameMode = GameModeID.Master;
             }
 
@@ -127,6 +129,11 @@ namespace Overpressure
                 if (Main.netMode == NetmodeID.Server)
                     NetMessage.SendData(MessageID.WorldData);
             }
+        }
+
+        public override void PreUpdateWorld()
+        {
+            ApplyTargetGameMode();
         }
 
         public override void NetSend(BinaryWriter writer)
