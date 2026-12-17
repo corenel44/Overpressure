@@ -53,3 +53,5 @@ Common: {
 	WikiReminderLink: "[i:327] [wikiurl:{0}]"
 	WikiOpened: Открыта ссылка: {0}
 }
+
+// Projectiles.EyeOfCthulhuFireBreath.DisplayName: Eye Of Cthulhu Fire Breath
