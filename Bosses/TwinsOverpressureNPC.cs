@@ -10,7 +10,7 @@ using Terraria.ModLoader;
 
 namespace Overpressure
 {
-    public class TwinsOverpressureProjectile : GlobalProjectile
+    public class TwinsOverpressureNPC : GlobalProjectile
     {
         public override bool InstancePerEntity => true;
 
