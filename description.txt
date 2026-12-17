@@ -5,3 +5,4 @@ Three difficulty tiers (shared across the server): Dose, Spike, and Overdose.
 • Reduced potion healing and extended Potion Sickness during boss fights
 • Teleportation items and the Nurse disabled in combat
 • Longer respawn timer, ramped-up enemy spawns with dashes, and buff stripping
+• New Boss mechanics, and more...
