@@ -1,4 +1,4 @@
-[c/FF4D4D:Overpressure] is a hardcore mod that tightens the screws on boss fights and world exploration.
+Overpressure is a hardcore mod that tightens the screws on boss fights and world exploration.
 
 Three difficulty tiers (shared across the server): Dose, Spike, and Overdose.
 • Increased incoming damage to the player
