@@ -54,4 +54,7 @@ Common: {
 	WikiOpened: Открыта ссылка: {0}
 }
 
-// Projectiles.EyeOfCthulhuFireBreath.DisplayName: Eye Of Cthulhu Fire Breath
+Projectiles: {
+	// EyeOfCthulhuFireBreath.DisplayName: Eye Of Cthulhu Fire Breath
+	// WofClosingLaser.DisplayName: Wof Closing Laser
+}
