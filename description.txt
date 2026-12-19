@@ -1,8 +1,9 @@
-Overpressure is a hardcore mod that tightens the screws on boss fights and world exploration.
+Overpressure is a hardcore Terraria mod that removes your safety net.
 
-Three difficulty tiers (shared across the server): Dose, Spike, and Overdose.
-• Increased incoming damage to the player
-• Reduced potion healing and extended Potion Sickness during boss fights
-• Teleportation items and the Nurse disabled in combat
-• Longer respawn timer, ramped-up enemy spawns with dashes, and buff stripping
-• New Boss mechanics, and more...
+Pick your pressure level (synced across the server): Dose, Spike, or Overdose.
+• Bosses hit harder and fight dirty - reworked mechanics across vanilla bosses
+• No cheesing: the Nurse and teleportation items are locked during combat
+• Healing is weaker, Potion Sickness lasts longer, and respawns hurt
+• Tougher world exploration: ramped-up spawns, dashing enemies, and buff stripping
+
+Think vanilla Expert/Master got too comfortable? Turn the pressure up.
