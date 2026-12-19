@@ -1,9 +1,19 @@
-Overpressure is a hardcore Terraria mod that removes your safety net.
+[h1]Overpressure[/h1]
+A hardcore Terraria (tModLoader) mod that removes your safety net.
 
-Pick your pressure level (synced across the server): Dose, Spike, or Overdose.
-• Bosses hit harder and fight dirty - reworked mechanics across vanilla bosses
-• No cheesing: the Nurse and teleportation items are locked during combat
-• Healing is weaker, Potion Sickness lasts longer, and respawns hurt
-• Tougher world exploration: ramped-up spawns, dashing enemies, and buff stripping
+[h2]Pressure Levels[/h2]
+Pick your pressure level (synced across the server): [b]Dose[/b], [b]Spike[/b], or [b]Overdose[/b].
 
-Think vanilla Expert/Master got too comfortable? Turn the pressure up.
+[h2]Features[/h2]
+[list]
+[*] [b]Reworked Bosses:[/b] Bosses hit harder and fight dirty - reworked mechanics across vanilla bosses.
+[*] [b]No Cheesing:[/b] The Nurse and teleportation items are locked during combat.
+[*] [b]Punishing Recovery:[/b] Healing is weaker, Potion Sickness lasts longer, and respawns hurt.
+[*] [b]Tougher World Exploration:[/b] Ramped-up spawns, dashing enemies, and buff stripping.
+[*] [b]Multiplayer Support:[/b] Pressure level is automatically synced across the server.
+[/list]
+
+[i]Think vanilla Expert/Master got too comfortable? Turn the pressure up.[/i]
+
+[i][url=https://github.com/corenel44/Overpressure]GitHub[/url][/i]
+[i][url=https://github.com/corenel44/Overpressure/wiki]Wiki[/url][/i]
