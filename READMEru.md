@@ -30,8 +30,13 @@
 
 ## Установка
 
+### Способ 1: Steam Workshop (Рекомендуемый)
+1. Подпишись на **Overpressure** в [Мастерской Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3857849388) (или найди **Overpressure** через поиск внутри tModLoader).
+2. Включи мод в списке модов и выбери тир в инвентаре.
+
+### Способ 2: Вручную (GitHub Releases)
 1. Скачай готовый `.tmod` из [Releases](https://github.com/corenel44/Overpressure/releases).
-2. Положи в `Terraria\tModLoader\Mods` (Стандартно находится по пути `C:\Users\<Username>\Documents\My Games\Terraria\tModLoader\Mods`).
+2. Положи в `Terraria\tModLoader\Mods` (стандартно находится по пути `C:\Users\<Username>\Documents\My Games\Terraria\tModLoader\Mods`).
 3. Включи **Overpressure** в списке модов и выбери тир в инвентаре.
 
 ## Документация и баги

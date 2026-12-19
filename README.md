@@ -30,6 +30,11 @@ Switch tiers directly from the inventory toggle UI:
 
 ## Installation
 
+### Option 1: Steam Workshop (Recommended)
+1. Subscribe to **Overpressure** on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857849388) (or search for **Overpressure** in tModLoader).
+2. Enable it in **Manage Mods** and select your tier in the inventory.
+
+### Option 2: Manual (GitHub Releases)
 1. Download the `.tmod` file from [Releases](https://github.com/corenel44/Overpressure/releases).
 2. Place it in `Terraria\tModLoader\Mods` (by default: `C:\Users\<Username>\Documents\My Games\Terraria\tModLoader\Mods`).
 3. Enable **Overpressure** in **Manage Mods** and select your tier in the inventory.
